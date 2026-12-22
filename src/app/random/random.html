@@ -1,0 +1,14 @@
+
+  <p>Maksymalna wartość: {{ max }}</p>
+
+  <button (click)="generateNumber()">
+    Losuj liczbę
+  </button>
+
+  <p>Wylosowana liczba: {{ randomNumber }}</p>
+
+  <p [style.color]="isLow ? 'green' : 'red'">
+    {{ isLow ? 'Liczba jest mniejsza lub równa połowie maksimum!' : 'Liczba jest większa od połowy maksimum!' }}
+  </p>
+  
+<br><br>

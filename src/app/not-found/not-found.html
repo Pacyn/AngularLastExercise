@@ -1,0 +1,20 @@
+<div class="not-found-wrap">
+  <mat-card class="not-found-card">
+    <mat-card-header>
+      <mat-card-title>404 – Nie znaleziono strony</mat-card-title>
+      <mat-card-subtitle>Nieprawidłowy adres URL</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p>
+        Przepraszamy, nie można otworzyć żądanego adresu URL:
+        <strong>{{ invalidUrl }}</strong>
+      </p>
+      <p>Sprawdź, czy adres jest poprawny, lub wróć do listy lokalizacji.</p>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <a mat-flat-button routerLink="/">Wróć do strony głównej</a>
+    </mat-card-actions>
+  </mat-card>
+</div>
