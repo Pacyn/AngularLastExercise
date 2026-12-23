@@ -1,25 +1,48 @@
 <section class="locations-view">
-  <h2 class="section-heading">Lista lokalizacji</h2>
+  <mat-card class="locations-card">
+    <mat-card-header>
+      <mat-card-title>Lokalizacje</mat-card-title>
+      <mat-card-subtitle>
+        @if (locations.length > 0) {
+          Dostępne stacje / miasta: {{ locations.length }}
+        } @else {
+          Lista lokalizacji z API
+        }
+      </mat-card-subtitle>
+    </mat-card-header>
 
-  <div class="locations-grid">
-    @for (location of locations; track location.id) {
-      <mat-card class="location-card">
-        <mat-card-header>
-          <mat-card-title>{{ location.name }}</mat-card-title>
-          <mat-card-subtitle>Lokalizacja pomiarowa</mat-card-subtitle>
-        </mat-card-header>
+    <mat-card-content>
+      @if (errorMessage) {
+        <div class="alert alert-error" role="alert">
+          <mat-icon aria-hidden="true">error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+          <button mat-button type="button" (click)="loadLocations()">Ponów</button>
+        </div>
+      }
 
-        <mat-card-content>
-          <p>Szerokość geograficzna: <strong>{{ location.latitude }}</strong></p>
-          <p>Długość geograficzna: <strong>{{ location.longitude }}</strong></p>
-        </mat-card-content>
-
-        <mat-card-actions align="end">
-          <a mat-flat-button [routerLink]="['/details', location.id]">
-            Zobacz pomiary
-          </a>
-        </mat-card-actions>
-      </mat-card>
-    }
-  </div>
+      @if (locations.length > 0) {
+        <mat-nav-list class="locations-list">
+          @for (loc of locations; track loc.id) {
+            <a mat-list-item [routerLink]="['/details', loc.id]" class="location-row">
+              <mat-icon matListItemIcon aria-hidden="true">location_city</mat-icon>
+              <div matListItemTitle class="location-title">
+                <span class="city">{{ loc.city }}</span>
+                <span class="country-badge">{{ loc.country }}</span>
+              </div>
+              <div matListItemLine class="location-meta">ID: {{ loc.id }}</div>
+              <mat-icon matListItemMeta aria-hidden="true">chevron_right</mat-icon>
+            </a>
+            @if (!$last) {
+              <mat-divider></mat-divider>
+            }
+          }
+        </mat-nav-list>
+      } @else if (!errorMessage) {
+        <div class="empty-state">
+          <mat-icon aria-hidden="true">cloud_off</mat-icon>
+          <p>Brak lokalizacji do wyświetlenia.</p>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
 </section>

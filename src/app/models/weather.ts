@@ -1,7 +1,6 @@
 export interface Weather {
+  id?: number;
+  locationId?: number;
   temperature: number;
-  humidity: number;
-  pressure: number;
-  windSpeed: number;
   date: string;
 }

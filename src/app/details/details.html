@@ -1,21 +1,44 @@
 <section class="details-view">
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
   @if (location) {
     <mat-card class="header-card">
       <mat-card-header>
-        <mat-card-title>Dane meteorologiczne – {{ location.name }}</mat-card-title>
-        <mat-card-subtitle>
-          Współrzędne: {{ location.latitude }}, {{ location.longitude }}
-        </mat-card-subtitle>
+        <mat-card-title>Dane meteorologiczne – {{ location.city }}, {{ location.country }}</mat-card-title>
+        <mat-card-subtitle>ID lokalizacji: {{ location.id }}</mat-card-subtitle>
       </mat-card-header>
       <mat-card-actions align="end">
         <a mat-flat-button routerLink="/">Powrót do listy lokalizacji</a>
       </mat-card-actions>
     </mat-card>
 
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-card-title>Dodaj pomiar</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form (ngSubmit)="addWeather()" class="weather-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Temperatura (°C)</mat-label>
+            <input matInput type="number" step="0.1" name="temperature" [(ngModel)]="temperature" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Data i godzina pomiaru</mat-label>
+            <input matInput type="datetime-local" name="dateInput" [(ngModel)]="dateInput" required />
+          </mat-form-field>
+
+          <button mat-flat-button type="submit">Zapisz pomiar</button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
     <h3 class="section-heading">Pomiary</h3>
 
     <div class="measurements-grid">
-      @for (measurement of weather; track measurement.date) {
+      @for (measurement of weather; track measurement.id ?? measurement.date) {
         <mat-card class="measurement-card">
           <mat-card-header>
             <mat-card-title>{{ measurement.date }}</mat-card-title>
@@ -23,12 +46,11 @@
           <mat-card-content>
             <mat-chip-set>
               <mat-chip>{{ measurement.temperature }} °C</mat-chip>
-              <mat-chip>{{ measurement.humidity }} %</mat-chip>
-              <mat-chip>{{ measurement.pressure }} hPa</mat-chip>
-              <mat-chip>{{ measurement.windSpeed }} km/h</mat-chip>
             </mat-chip-set>
           </mat-card-content>
         </mat-card>
+      } @empty {
+        <p>Brak pomiarów dla tej lokalizacji.</p>
       }
     </div>
   } @else {
